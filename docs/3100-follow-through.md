@@ -20,6 +20,10 @@ New on the backend, built locally and not deployed: an operator can give an acco
 
 Linux today, from reading `src/views/Settings.tsx`: the plan card shows tier "pro" and the right minutes, so recording works as Pro. It also shows "Manage subscription", which opens the portal link; for a comp there is no subscription and the backend answers `404 no_subscription`. No Linux UI work is planned for 3.10.0 (Apple decision P-1). Follow-up for a later Linux release: decode the two fields, show "Pro until {date}" with "Added by miniti. Nothing to pay.", and hide "Manage subscription" for a comp. Do not emit or depend on the fields before the backend deploy.
 
+## Folder suggestions (`mode=folders` on `/api/insights`)
+
+New on the backend, built locally and not deployed: the Apple apps can ask for a folder suggestion for meetings their own rules cannot place, from titles and existing summaries only. Linux has no folders feature, so nothing changes here. If Linux adds folders, the request and response shapes and the two prompts for BYOK are in `../miniti-api/docs/agents/04-api-reference.md` and `lib/insights.ts` (`FOLDER_SUGGEST_SYSTEM_PROMPT`, `buildFolderSuggestPrompt`).
+
 ## Not affected
 
 No change to auth vectors, prompts, the Deepgram query contract or `/api/version` for Linux.
