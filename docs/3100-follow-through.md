@@ -12,6 +12,8 @@ The backend fixed a reader bug: the account's stored cloud switch was never sent
 
 Linux does not read `cloud_enabled` or `cloud_version` today (`UsageInfo` in `src-tauri/src/api/mod.rs` has neither), so nothing changes for Linux at either step. Follow-up to decide on the Linux line: whether Linux should follow the account switch the way the Apple apps do (apply an account value only when its version is newer than the one last applied). Until then a Linux device keeps its own setting.
 
+Also new, local and not deployed: `PUT /api/account/cloud` accepts an optional `intent`, a positive whole number that grows with each write a device sends. The backend refuses a write whose number is not above the last it accepted from that installation (`409 stale_intent`, carrying that number), so a request that timed out and lands late cannot undo a newer choice. Writes without it land as before. If Linux implements the switch, it should send it.
+
 ## Complimentary Pro (`entitlement_source`, `comp_until` on `/api/usage`)
 
 New on the backend, built locally and not deployed: an operator can give an account Pro for a fixed time. While it applies, `/api/usage` reports `tier: "pro"` with Pro limits plus two additive fields, `entitlement_source: "comp"` and `comp_until` (ISO instant). `entitlement_via_account` is never set with them, `subscription_status` stays as the record had it (usually null), and `resets_at` stays the calendar-month reset.
