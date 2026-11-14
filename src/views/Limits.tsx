@@ -61,7 +61,7 @@ export function LimitReached({ usage, resetsAt, onSwitchToByok }: { usage: Usage
       <p className="muted tiny">$5/month, billed through Polar</p>
       <p className="muted small">or use your own API keys for unlimited access</p>
       <button className="btn" onClick={onSwitchToByok}>switch to BYOK</button>
-      <p className="muted tiny">You'll need Deepgram &amp; OpenAI API keys</p>
+      <p className="muted tiny">You'll need Deepgram and OpenAI API keys</p>
       {error && <div className="banner error">{error}</div>}
     </div>
   );

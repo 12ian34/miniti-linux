@@ -93,7 +93,7 @@ export function Enroll({ onDone, inline = false, keyringPending = false }: { onD
           <input type="checkbox" checked={saved} onChange={(e) => setSaved(e.currentTarget.checked)} />
           <span>I have saved this recovery key somewhere safe.</span>
         </label>
-        <p className="muted tiny">You can reveal or rotate it later in Settings → Account &amp; Plan.</p>
+        <p className="muted tiny">You can reveal or rotate it later in Settings → Account and Plan.</p>
         <button className="btn primary" disabled={!saved} onClick={onDone}>Continue</button>
       </div>
     );

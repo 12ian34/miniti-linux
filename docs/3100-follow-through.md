@@ -1,0 +1,23 @@
+# Apple 3.10.0 follow-through, 2026-11-14
+
+Backend and copy changes made for Apple 3.10.0 that touch Linux. Apple's roadmap stays the cross-repository priority owner; the Apple plan is `../miniti/docs/releases/3.10.0.md`.
+
+## No ampersands in copy (done here, not released)
+
+Every ampersand in Linux copy is replaced with "and": the Settings destinations ("Account and Plan", "Recording and Audio", "AI and Models", "Calendar and Meetings", "Data and Export", "Privacy and Support"), the Settings search labels, "terms and privacy", "join and take notes", "End and start next", "End and start new", and "Deepgram and OpenAI". Old changelog entries are left as written. `tsc` and `vite build` pass. Ships with the next Linux release.
+
+## Account cloud switch (`cloud_enabled`, `cloud_version` on `/api/usage`)
+
+The backend fixed a reader bug: the account's stored cloud switch was never sent back to devices. Step 1 (one-step writer, readback still off) deployed on 2026-11-14. Step 2 turns readback on with `ACCOUNT_CLOUD_READBACK=on` and is not done yet.
+
+Linux does not read `cloud_enabled` or `cloud_version` today (`UsageInfo` in `src-tauri/src/api/mod.rs` has neither), so nothing changes for Linux at either step. Follow-up to decide on the Linux line: whether Linux should follow the account switch the way the Apple apps do (apply an account value only when its version is newer than the one last applied). Until then a Linux device keeps its own setting.
+
+## Complimentary Pro (`entitlement_source`, `comp_until` on `/api/usage`)
+
+New on the backend, built locally and not deployed: an operator can give an account Pro for a fixed time. While it applies, `/api/usage` reports `tier: "pro"` with Pro limits plus two additive fields, `entitlement_source: "comp"` and `comp_until` (ISO instant). `entitlement_via_account` is never set with them, `subscription_status` stays as the record had it (usually null), and `resets_at` stays the calendar-month reset.
+
+Linux today, from reading `src/views/Settings.tsx`: the plan card shows tier "pro" and the right minutes, so recording works as Pro. It also shows "Manage subscription", which opens the portal link; for a comp there is no subscription and the backend answers `404 no_subscription`. No Linux UI work is planned for 3.10.0 (Apple decision P-1). Follow-up for a later Linux release: decode the two fields, show "Pro until {date}" with "Added by miniti. Nothing to pay.", and hide "Manage subscription" for a comp. Do not emit or depend on the fields before the backend deploy.
+
+## Not affected
+
+No change to auth vectors, prompts, the Deepgram query contract or `/api/version` for Linux.

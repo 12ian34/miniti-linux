@@ -77,7 +77,7 @@ fn init_tracing() {
     let filter = tracing_subscriber::EnvFilter::try_from_default_env()
         .unwrap_or_else(|_| tracing_subscriber::EnvFilter::new("info"));
     let stderr = tracing_subscriber::fmt::layer();
-    // Daily rolling file so a user can send the log from Settings → Privacy & Support.
+    // Daily rolling file so a user can send the log from Settings → Privacy and Support.
     let dir = log_dir();
     let _ = std::fs::create_dir_all(&dir);
     let file_layer = match tracing_appender::rolling::Builder::new()

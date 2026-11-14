@@ -210,7 +210,7 @@ export function Presence() {
                 </button>
                 {prompt.join_url && (prompt.kind === "start" || prompt.kind === "calendar") && (
                   <button className="control positive" disabled={busy} title={prompt.join_url} onClick={() => run(() => smartDecision(prompt.id, "join"))}>
-                    {prompt.kind === "calendar" ? "join next" : "join & take notes"}
+                    {prompt.kind === "calendar" ? "join next" : "join and take notes"}
                   </button>
                 )}
                 {prompt.end && (

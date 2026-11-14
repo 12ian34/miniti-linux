@@ -57,17 +57,17 @@ const LANGUAGES: [string, string][] = [
 /** macOS settings destinations (iOS-only items omitted; CRM is desktop-only so it stays). */
 const DESTINATIONS = [
   { id: "general", title: "General" },
-  { id: "account", title: "Account & Plan" },
-  { id: "recording", title: "Recording & Audio" },
+  { id: "account", title: "Account and Plan" },
+  { id: "recording", title: "Recording and Audio" },
   { id: "language", title: "Language" },
-  { id: "ai", title: "AI & Models" },
+  { id: "ai", title: "AI and Models" },
   { id: "notifications", title: "Notifications" },
-  { id: "calendar", title: "Calendar & Meetings" },
+  { id: "calendar", title: "Calendar and Meetings" },
   { id: "crm", title: "CRM" },
   { id: "webhooks", title: "Webhooks" },
   { id: "docs", title: "Docs MCP" },
-  { id: "data", title: "Data & Export" },
-  { id: "privacy", title: "Privacy & Support" },
+  { id: "data", title: "Data and Export" },
+  { id: "privacy", title: "Privacy and Support" },
 ] as const;
 type DestId = (typeof DESTINATIONS)[number]["id"];
 
@@ -230,8 +230,8 @@ export function Settings() {
     { id: "omarchy", dest: "general", label: "Omarchy bar widget", keywords: "omarchy bar widget hyprland waybar plugin" },
     { id: "scale", dest: "general", label: "Interface scale", keywords: "interface scale text size compact standard large zoom" },
     { id: "mode", dest: "account", label: "Mode", keywords: "managed byok mode api backend" },
-    { id: "plan", dest: "account", label: "Plan & usage", keywords: "pro upgrade subscription minutes usage polar portal restore license" },
-    { id: "recovery", dest: "account", label: "Recovery key & devices", keywords: "recovery key account devices sign out delete rotate reveal" },
+    { id: "plan", dest: "account", label: "Plan and usage", keywords: "pro upgrade subscription minutes usage polar portal restore license" },
+    { id: "recovery", dest: "account", label: "Recovery key and devices", keywords: "recovery key account devices sign out delete rotate reveal" },
     { id: "keys", dest: "account", label: "API keys", keywords: "deepgram openai key byok" },
     { id: "device", dest: "account", label: "Device ID", keywords: "device id uuid" },
     { id: "sources", dest: "recording", label: "Audio sources", keywords: "microphone system audio pipewire capture" },
@@ -255,7 +255,7 @@ export function Settings() {
     { id: "mcp", dest: "docs", label: "Docs MCP URL", keywords: "docs mcp playbook documentation" },
     { id: "granola", dest: "data", label: "Granola import", keywords: "granola import csv" },
     { id: "export", dest: "data", label: "Markdown export folder", keywords: "export markdown folder" },
-    { id: "about", dest: "privacy", label: "Version & diagnostics", keywords: "version about diagnostics privacy terms support share reliability events" },
+    { id: "about", dest: "privacy", label: "Version and diagnostics", keywords: "version about diagnostics privacy terms support share reliability events" },
     { id: "log", dest: "privacy", label: "Debug log", keywords: "debug log logs diagnostics report issue save copy" },
   ], []);
 
@@ -516,7 +516,7 @@ export function Settings() {
             <C highlight={highlight} id="gcal">
               <div className="row-line">
                 <span className="k">Google Calendar</span>
-                {notEnrolled ? <span className="muted">needs managed mode with an enrolled account (Account &amp; Plan)</span> : (
+                {notEnrolled ? <span className="muted">needs managed mode with an enrolled account (Account and Plan)</span> : (
                   <>
                     <span className="v">{google === null ? "…" : google.connected ? `connected${google.email ? ` (${google.email})` : ""}` : "not connected"}</span>
                     {google?.connected
@@ -542,7 +542,7 @@ export function Settings() {
         )}
 
         {dest === "crm" && (
-          notEnrolled ? <p className="muted">Attio and Twenty connect through the miniti backend; set up managed mode under Account &amp; Plan first.</p> : (
+          notEnrolled ? <p className="muted">Attio and Twenty connect through the miniti backend; set up managed mode under Account and Plan first.</p> : (
             <>
               {(["attio", "twenty"] as CrmProvider[]).map((p) => (
                 <C highlight={highlight} id={p} key={p}>
@@ -621,7 +621,7 @@ export function Settings() {
               <div className="save-row">
                 <button className="ghost" onClick={() => openUrl("https://miniti.app/docs")}>docs</button>
                 <button className="ghost" onClick={() => openUrl("https://miniti.app/changelog")}>changelog</button>
-                <button className="ghost" onClick={() => openUrl("https://miniti.app/terms")}>terms & privacy</button>
+                <button className="ghost" onClick={() => openUrl("https://miniti.app/terms")}>terms and privacy</button>
                 <button className="ghost" onClick={() => openUrl("https://github.com/12ian34/miniti-linux/issues")}>report an issue</button>
               </div>
               <p className="muted small">Transcripts and audio never leave the device except to Deepgram and, in managed mode, the miniti backend.</p>

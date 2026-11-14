@@ -873,7 +873,7 @@ impl MonitorState {
                             id: format!("calendar-{}", event.id),
                             kind: "calendar".into(),
                             message: format!("Ending and starting “{}” in {left}s", event.title),
-                            primary: "End & start next".into(),
+                            primary: "End and start next".into(),
                             secondary: "Keep recording".into(),
                             tertiary: Some("Remind in 2 min".into()),
                             end: Some("End meeting".into()),
@@ -1046,7 +1046,7 @@ impl MonitorState {
                                     message: format!(
                                         "{name} call started. Switch to a new meeting?"
                                     ),
-                                    primary: "End & start new".into(),
+                                    primary: "End and start new".into(),
                                     secondary: "Keep recording".into(),
                                     tertiary: None,
                                     end: None,
@@ -1167,7 +1167,7 @@ impl MonitorState {
                                     "Next: {}. Starts at {time}. Is the current meeting over?",
                                     event.title
                                 ),
-                                primary: "End & start next".into(),
+                                primary: "End and start next".into(),
                                 secondary: "Keep recording".into(),
                                 tertiary: Some("Remind in 2 min".into()),
                                 end: Some("End meeting".into()),
@@ -1538,7 +1538,7 @@ mod tests {
         }
     }
 
-    /// The calendar handoff prompt used to offer only "End & start next" and
+    /// The calendar handoff prompt used to offer only "End and start next" and
     /// "Keep recording", so there was no way to end without starting the next.
     #[test]
     fn the_calendar_handoff_prompt_can_end_without_starting_the_next() {

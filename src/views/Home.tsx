@@ -185,7 +185,7 @@ export function Home({ gate }: { gate: LaunchGate | null }) {
           {joinUrl(prepEvent) && <p className="muted small">{joinUrl(prepEvent)}</p>}
           <textarea className="notes-area short" placeholder="Private notes for this meeting — they seed the live notes when you start." value={prepNotes} onChange={(e) => setPrepNotesState(e.currentTarget.value)} />
           <div className="save-row">
-            {joinUrl(prepEvent) && <button className="control positive" onClick={() => joinFromEvent(prepEvent)} disabled={starting}>↗ join &amp; take notes</button>}
+            {joinUrl(prepEvent) && <button className="control positive" onClick={() => joinFromEvent(prepEvent)} disabled={starting}>↗ join and take notes</button>}
             <button className={`control ${joinUrl(prepEvent) ? "" : "positive"}`} onClick={() => startFromEvent(prepEvent)} disabled={starting}>◉ {joinUrl(prepEvent) ? "take notes only" : "start this meeting"}</button>
             <button className="control" onClick={async () => { await setPrepNotes(prepEvent.id, prepNotes); setPrepEvent(null); }}>save notes</button>
           </div>
