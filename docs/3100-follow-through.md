@@ -24,6 +24,10 @@ Linux today, from reading `src/views/Settings.tsx`: the plan card shows tier "pr
 
 New on the backend, built locally and not deployed: the Apple apps can ask for a folder suggestion for meetings their own rules cannot place, from titles and existing summaries only. Linux has no folders feature, so nothing changes here. If Linux adds folders, the request and response shapes and the two prompts for BYOK are in `../miniti-api/docs/agents/04-api-reference.md` and `lib/insights.ts` (`FOLDER_SUGGEST_SYSTEM_PROMPT`, `buildFolderSuggestPrompt`).
 
+## Transcript gap alerts (`transcript_starvation_detected`)
+
+Built locally on the backend, not deployed: a transcript gap now emails the operator only when something proves words were missing. Linux sends `transcript_starvation_detected` with `gap_seconds` and no explanation, so once this deploys a Linux gap reported by the loudness detector alone goes to the weekly digest, not to email. A reconnect that gave up still emails. Nothing changes in the Linux client. The Apple apps will add evidence fields (`gap_reason` and others, listed in `../miniti-api/docs/agents/09-followups.md`); they are additive and Linux need not send them. If Linux later changes its detector, the measured result to follow is in `../miniti/scripts/stall-probe`.
+
 ## Not affected
 
 No change to auth vectors, prompts, the Deepgram query contract or `/api/version` for Linux.
