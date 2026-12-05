@@ -41,20 +41,23 @@ Linux ships independently; the feature table and limits below describe the relea
 prebuilt x86_64 releases are built on Ubuntu 22.04 (glibc 2.35), so they run on
 Ubuntu 22.04+, Debian 12+, Fedora, Arch and other rolling distributions.
 
+Linux ARM64 packages for Omarchy on Apple Silicon are being tested on the
+`linux-arm64-packaging` branch; they are not part of the public 0.7.2 release.
+The [test-package instructions](docs/distribution.md#unreleased-arm--omarchy-test-package)
+describe the native ARM and x86 CI artifacts and local pacman installation.
+
 **Omarchy.** miniti is packaged for the
 [Omarchy package repository](https://github.com/omacom/omarchy-pkgs), which
-every Omarchy machine already has enabled, so once the package is listed it is
-one command and pacman keeps it updated:
-
-```bash
-sudo pacman -S miniti-bin
-```
+every Omarchy machine already has enabled. Upstream listing is still pending
+(checked 5 December 2026). For released x86_64, use the local recipe below;
+for ARM test builds, use the linked test-package instructions. Once listed,
+`sudo pacman -S miniti-bin` will install it and pacman will keep it updated.
 
 PipeWire is already there, and the floating recording surface pins itself to
 the corner through layer-shell on Hyprland. For bar integrations, use the CLI examples below. The separate Omarchy widget repository was not publicly available at the documentation check on 2026-11-03. If you see anything Omarchy-specific,
 [open an issue](https://github.com/12ian34/miniti-linux/issues).
 
-**Other Arch systems.** The same package builds anywhere with `makepkg`.
+**Other Arch systems (released x86_64).** Install the local recipe with `makepkg`.
 Nothing is compiled: it downloads the release tarball, verifies its checksum,
 and installs it through pacman in a few seconds.
 
@@ -85,7 +88,7 @@ miniti
 ```
 
 Runtime libraries (Arch names; the tarball's own README lists the Debian names):
-`webkit2gtk-4.1 gtk3 libsoup3 librsvg libappindicator-gtk3 openssl pipewire
+`webkit2gtk-4.1 gtk3 libsoup3 librsvg libayatana-appindicator openssl alsa-lib pipewire
 pipewire-pulse libpulse libsecret libnotify`. A secret service such as
 `gnome-keyring` is optional: without one, credentials are kept in
 `~/.local/share/miniti/auth.json` with mode 0600. On Wayland, installing

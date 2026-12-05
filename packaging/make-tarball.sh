@@ -100,10 +100,14 @@ sudo pacman -S --needed webkit2gtk-4.1 gtk3 libsoup3 librsvg \\
 \`\`\`
 sudo apt-get install -y libwebkit2gtk-4.1-0 libgtk-3-0 libsoup-3.0-0 \\
   librsvg2-2 libayatana-appindicator3-1 libssl3 \\
-  libasound2 libpipewire-0.3-0 pipewire-pulse pulseaudio-utils libsecret-1-0
+  libasound2 libpipewire-0.3-0 pulseaudio-utils libsecret-1-0
 \`\`\`
 
 ## Install
+
+System audio needs an active PipeWire PulseAudio-compatible service or an
+existing PulseAudio server. Installing the tools above does not change your
+desktop's audio server.
 
 \`\`\`
 install -Dm755 miniti           ~/.local/bin/miniti

@@ -76,6 +76,7 @@ jobs:
           packages=(src-tauri/target/release/bundle/deb/*.deb)
           test "${#packages[@]}" -eq 1
           test "$(dpkg-deb -f "${packages[0]}" Architecture)" = "$EXPECTED_DEB_ARCH"
+          dpkg-deb -f "${packages[0]}" Depends | grep -qw pulseaudio-utils
           dpkg-deb -x "${packages[0]}" "$RUNNER_TEMP/deb-check"
           python3 packaging/linux_arch.py "$RUNNER_TEMP/deb-check/usr/bin/miniti" --expect "$MINITI_ARCH"
           "$RUNNER_TEMP/deb-check/usr/bin/miniti" --version
@@ -85,7 +86,8 @@ jobs:
           mkdir -p "$RUNNER_TEMP/tar-check"
           tar -xzf "${archive[0]}" -C "$RUNNER_TEMP/tar-check"
           binary=("$RUNNER_TEMP"/tar-check/miniti-*/miniti)
-          bash packaging/smoke-linux.sh "${binary[0]}" "$RUNNER_TEMP/smoke"
+          # Keep the launch check offline, including version/diagnostic requests.
+          sudo unshare --net -- runuser -u "$(id -un)" -- bash packaging/smoke-linux.sh "${binary[0]}" "$RUNNER_TEMP/smoke"
       - name: Prepare local pacman recipe with verified checksum
         run: |
           python3 packaging/prepare-local-package.py --output "dist-release/omarchy-$MINITI_ARCH" dist-release/*.tar.gz

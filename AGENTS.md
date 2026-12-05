@@ -1,5 +1,7 @@
 # miniti Linux
 
+Current Linux refresh, 2026-12-05: [assessment and implementation evidence](docs/linux-refresh-2026-12.md) owns the ARM64 requirement for Omarchy on Apple Silicon and the later compatibility/audio work. Ian authorized Linux-only implementation; do not change Apple or backend repositories, production settings or release pointers while the other agent owns 3.12. Native ARM/x86 test packaging is implemented on `linux-arm64-packaging`; the assessment owns CI/artifact and hardware evidence. Public 0.7.2 remains x86-only, with upstream Omarchy listing pending. Earlier parity notes below are dated history, not implementation evidence.
+
 Apple publication, 2026-11-09: macOS 3.8.0 build 164 is public. The compatible backend is deployed, and iOS build 164 is on internal TestFlight and waiting for App Review. Linux 0.7.2 remains the independent public release; the Apple parity items below are tracking, not Linux adoption. Apple final validation and publication evidence live in the [3.8.0 release record](../miniti/docs/releases/3.8.0.md). No Linux runtime or version change accompanies this record.
 
 Native Linux desktop client for [Miniti](https://miniti.app) — AI meeting assistant with live transcription, insights, and Smart meetings. Sibling of the Apple apps in `../miniti`, the Android port in `../miniti-android`, and the backend in `../miniti-api`.

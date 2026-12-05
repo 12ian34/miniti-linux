@@ -1,5 +1,9 @@
 # miniti Linux — Build Plan & Full Context
 
+## Current Linux refresh, 2026-12-05
+
+[The refresh assessment](docs/linux-refresh-2026-12.md) consolidates the verified release/build baseline, required ARM64 Linux distribution, source-backed compatibility/audio findings, proposed work order and release surfaces. Start there for new Linux work. Ian confirmed Sasha runs Omarchy on Apple Silicon and has no matching build; no installation-error investigation is needed. Linux-only implementation is now authorized. Native ARM/x86 test packaging is implemented on `linux-arm64-packaging`; the assessment owns CI results and remaining Linux hardware acceptance. Apple/backend changes are excluded while the other agent owns 3.12. No public release/version/backend change has been made. Historical Apple handoffs below retain context; obsolete S-stage ownership assumptions must not drive implementation.
+
 Apple publication, 2026-11-09: macOS 3.8.0 build 164 is public. The compatible backend is deployed, and iOS build 164 is on internal TestFlight and waiting for App Review. Linux 0.7.2 remains the independent public release; the Apple parity items below are tracking, not Linux adoption. Apple final validation and publication evidence live in the [3.8.0 release record](../miniti/docs/releases/3.8.0.md). No Linux runtime or version change accompanies this record.
 
 ## Apple 3.9.0 meeting-section parity, 2026-11-09

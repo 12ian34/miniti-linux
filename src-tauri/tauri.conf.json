@@ -58,6 +58,7 @@
         },
         "depends": [
           "pipewire",
+          "pulseaudio-utils",
           "libsecret-1-0",
           "libnotify4"
         ],
