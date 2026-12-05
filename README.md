@@ -41,8 +41,8 @@ Linux ships independently; the feature table and limits below describe the relea
 prebuilt x86_64 releases are built on Ubuntu 22.04 (glibc 2.35), so they run on
 Ubuntu 22.04+, Debian 12+, Fedora, Arch and other rolling distributions.
 
-Linux ARM64 packages for Omarchy on Apple Silicon are being tested on the
-`linux-arm64-packaging` branch; they are not part of the public 0.7.2 release.
+Linux ARM64 [test packages for Omarchy on Apple Silicon](https://github.com/12ian34/miniti-linux/actions/runs/47527149803)
+are available from the `linux-arm64-packaging` branch; they are not part of the public 0.7.2 release.
 The [test-package instructions](docs/distribution.md#unreleased-arm--omarchy-test-package)
 describe the native ARM and x86 CI artifacts and local pacman installation.
 
