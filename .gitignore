@@ -48,6 +48,7 @@ packaging/omarchy-pkgs/*/*.tar.gz
 
 # Test / coverage
 coverage/
+__pycache__/
 *.profraw
 
 # Cursor / agent local (keep the Cloud Agent env config tracked)

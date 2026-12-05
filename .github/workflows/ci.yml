@@ -13,7 +13,11 @@ permissions:
 
 jobs:
   linux:
-    runs-on: ubuntu-22.04
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-22.04, ubuntu-22.04-arm]
+    runs-on: ${{ matrix.runner }}
     steps:
       - uses: actions/checkout@v7
       - name: System libraries
@@ -31,6 +35,8 @@ jobs:
       - uses: Swatinem/rust-cache@v2
         with: { workspaces: src-tauri }
       - run: pnpm install --frozen-lockfile
+      - name: Packaging regressions
+        run: python3 -m unittest discover -s packaging -p 'test_*.py' -v
       - name: Frontend typecheck + build
         run: pnpm build
       - name: Rust tests

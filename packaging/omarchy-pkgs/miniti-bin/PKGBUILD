@@ -34,7 +34,7 @@ _opt() { # _opt <source> <destination>
 }
 
 package() {
-  cd "miniti-$pkgver-x86_64-unknown-linux-gnu"
+  cd "miniti-$pkgver-$CARCH-unknown-linux-gnu"
   install -Dm755 miniti "$pkgdir/usr/bin/miniti"
   install -Dm644 miniti.desktop "$pkgdir/usr/share/applications/miniti.desktop"
   for icon in icons/hicolor/*/apps/*; do

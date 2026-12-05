@@ -2,7 +2,7 @@
 #
 # Assemble the self-contained release tarball described in docs/distribution.md:
 #
-#   miniti-<version>-x86_64-unknown-linux-gnu/
+#   miniti-<version>-<arch>-unknown-linux-gnu/
 #     miniti                       (dynamically linked release binary)
 #     miniti.desktop
 #     com.miniti.linux.metainfo.xml (AppStream)
@@ -22,7 +22,6 @@ set -euo pipefail
 
 repo_root="$(cd "$(dirname "$0")/.." && pwd)"
 out_dir="${1:-$repo_root/dist-release}"
-target="x86_64-unknown-linux-gnu"
 
 # MINITI_BIN overrides the binary (the dogfood profile, a cross build).
 bin="${MINITI_BIN:-$repo_root/src-tauri/target/release/miniti}"
@@ -31,9 +30,20 @@ if [[ ! -x "$bin" ]]; then
   exit 1
 fi
 
-version="$(sed -n 's/^\s*"version"\s*:\s*"\([^"]*\)".*/\1/p' \
-  "$repo_root/src-tauri/tauri.conf.json" | head -1)"
-version="${version:-0.0.0}"
+# Inspect before running completions: a Mac binary or wrong-architecture build
+# must never be packaged with a Linux filename. This script needs a native
+# Linux host because it executes the CLI to generate completions.
+arch="$(python3 "$repo_root/packaging/linux_arch.py" "$bin")"
+if [[ "$(uname -s)" != Linux || "$(uname -m)" != "$arch" ]]; then
+  echo "error: package the $arch binary on a native $arch Linux builder" >&2
+  exit 1
+fi
+if [[ -n "${MINITI_ARCH:-}" && "$MINITI_ARCH" != "$arch" ]]; then
+  echo "error: binary is $arch, expected $MINITI_ARCH" >&2
+  exit 1
+fi
+target="$arch-unknown-linux-gnu"
+version="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["version"])' "$repo_root/src-tauri/tauri.conf.json")"
 
 pkg="miniti-${version}-${target}"
 
@@ -73,7 +83,7 @@ install -m 0644 "$repo_root/src-tauri/icons/128x128@2x.png" "$stage/icons/hicolo
 install -m 0644 "$repo_root/src-tauri/icons/icon.png"        "$stage/icons/hicolor/512x512/apps/miniti.png"
 
 cat > "$stage/README.md" <<EOF
-# miniti $version (Linux, x86_64)
+# miniti $version (Linux, $arch)
 
 Native desktop meeting assistant (Tauri 2 + Rust). Dynamically linked binary —
 install the runtime libraries below, then run \`./miniti\`.
@@ -83,14 +93,14 @@ install the runtime libraries below, then run \`./miniti\`.
 ### Arch Linux
 \`\`\`
 sudo pacman -S --needed webkit2gtk-4.1 gtk3 libsoup3 librsvg \\
-  libappindicator-gtk3 openssl pipewire libpulse libsecret
+  libayatana-appindicator openssl alsa-lib pipewire pipewire-pulse libpulse libsecret
 \`\`\`
 
 ### Debian / Ubuntu
 \`\`\`
 sudo apt-get install -y libwebkit2gtk-4.1-0 libgtk-3-0 libsoup-3.0-0 \\
   librsvg2-2 libayatana-appindicator3-1 libssl3 \\
-  libpipewire-0.3-0 libpulse0 libsecret-1-0
+  libasound2 libpipewire-0.3-0 pipewire-pulse pulseaudio-utils libsecret-1-0
 \`\`\`
 
 ## Install
@@ -103,6 +113,7 @@ install -Dm644 miniti.1         ~/.local/share/man/man1/miniti.1
 install -Dm644 completions/miniti.bash ~/.local/share/bash-completion/completions/miniti
 install -Dm644 completions/_miniti     ~/.local/share/zsh/site-functions/_miniti
 install -Dm644 completions/miniti.fish ~/.config/fish/completions/miniti.fish
+mkdir -p ~/.local/share/icons/hicolor
 cp -r icons/hicolor/*           ~/.local/share/icons/hicolor/
 update-desktop-database ~/.local/share/applications 2>/dev/null || true
 \`\`\`
