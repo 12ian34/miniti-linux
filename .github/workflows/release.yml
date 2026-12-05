@@ -96,7 +96,7 @@ jobs:
           cp dist-release/*.tar.gz dist-release/*.sha256 out/
           cp src-tauri/target/release/bundle/deb/*.deb out/
           git rev-parse HEAD > "out/source-$MINITI_ARCH.txt"
-          sha256sum out/*.deb out/miniti-omarchy-*.tar.gz > "out/packages-$MINITI_ARCH.sha256"
+          (cd out && sha256sum ./*.deb ./miniti-omarchy-*.tar.gz) > "out/packages-$MINITI_ARCH.sha256"
       - uses: actions/upload-artifact@v4
         with:
           name: linux-${{ matrix.arch }}
@@ -106,7 +106,10 @@ jobs:
         if: always()
         with:
           name: smoke-${{ matrix.arch }}
-          path: ${{ runner.temp }}/smoke/
+          path: |
+            ${{ runner.temp }}/smoke/app.log
+            ${{ runner.temp }}/smoke/windows.txt
+            ${{ runner.temp }}/smoke/screenshot.png
 
   publish:
     if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
